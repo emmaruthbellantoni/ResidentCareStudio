@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WellnessCheck — Peer Support Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>WellnessCheck</h1>
+        <p class="tagline">Practice checking in. Build confidence. Support your community.</p>
+      </div>
+      <div class="header-badge">Training Tool</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Scenario Selector ───────────────────────────────── -->
+    <section class="card scenario-card" id="scenario-section">
+      <label class="section-label" for="scenario-select">Choose a scenario to practice</label>
+      <div class="select-wrapper">
+        <select id="scenario-select">
+          <option value="">— Select a scenario —</option>
+          <option value="burnout">The Burned Out High Achiever</option>
+          <option value="drinking">It's Just College Drinking</option>
+          <option value="depression">The Depressed Roommate</option>
+        </select>
+      </div>
+
+      <div id="scenario-info" class="scenario-info hidden">
+        <div class="scenario-meta">
+          <h2 id="scenario-name"></h2>
+          <span id="scenario-subtitle" class="tag"></span>
+        </div>
+        <p id="scenario-description" class="scenario-desc"></p>
+        <div class="goals-block">
+          <div class="goals-label">Training Goals</div>
+          <ul id="training-goals-list" class="goals-list"></ul>
+        </div>
+        <div class="role-note">
+          You are playing the role of the <strong>student leader</strong> checking in.
+          Type what you would naturally say.
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Chat Window ─────────────────────────────────────── -->
+    <section class="card chat-card" id="chat-section">
+      <div class="chat-topbar">
+        <div class="chat-who">
+          <div class="avatar" id="chat-avatar">?</div>
+          <span id="chat-character-label">Select a scenario to begin</span>
+        </div>
+        <span class="practice-badge">Practice Mode</span>
+      </div>
+
+      <div class="chat-window" id="chat-window">
+        <div class="chat-empty" id="chat-empty">
+          <div class="chat-empty-icon">💬</div>
+          <p>Select a scenario above to start your practice conversation.</p>
+          <p class="chat-empty-sub">You'll type what you'd say. The resident will respond.</p>
+        </div>
+      </div>
+
+      <div class="chat-input-row">
+        <textarea
+          id="message-input"
+          placeholder="Type what you would say..."
+          rows="2"
+          disabled
+        ></textarea>
+        <button id="send-btn" disabled>Send</button>
+      </div>
+    </section>
+
+    <!-- ── Feedback ────────────────────────────────────────── -->
+    <section class="feedback-section">
+      <button id="feedback-btn" class="feedback-trigger-btn" disabled>
+        Get Debrief &amp; Feedback
+      </button>
+
+      <div class="card feedback-card hidden" id="feedback-box">
+        <div class="feedback-topbar">
+          <h3>Session Debrief</h3>
+          <button id="new-session-btn" class="btn-ghost">Start New Session</button>
+        </div>
+        <div class="feedback-body" id="feedback-content">
+          <div class="feedback-loading" id="feedback-loading">
+            <div class="spinner"></div>
+            <span>Reviewing your conversation...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      This tool is for training purposes only. In real situations, always follow your
+      institution's protocols and involve a supervisor when needed.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
